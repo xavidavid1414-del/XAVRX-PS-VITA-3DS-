@@ -287,8 +287,23 @@ static void draw_page(PrintConsole *top, PrintConsole *bottom, int page) {
             printf("%s\n", inspect_details);
         break;
     }
+    case 4:
+        printf("       STREAMING RECEIVER\\n\\n");
+        printf("Target: PlayStation Vita\\n");
+        printf("Mode: Wi-Fi game streaming\\n\\n");
+        printf("Receiver status: NOT CONNECTED\\n");
+        printf("Video: not initialized\\n");
+        printf("Audio: not initialized\\n");
+        printf("Input uplink: not initialized\\n\\n");
+        printf("Next implementation steps:\\n");
+        printf("- Local sender discovery\\n");
+        printf("- Session handshake\\n");
+        printf("- Controller packet uplink\\n");
+        printf("- Video decode/render proof\\n\\n");
+        printf("No stream is active in this build.\\n");
+        break;
     default:
-        printf("       PROJECT LIMITS\n\n");
+        printf("       PROJECT LIMITS\\n\\n");
         printf("This is NOT a Vita emulator.\n");
         printf("No game execution or compatibility.\n\n");
         printf("Not implemented:\n");
@@ -332,10 +347,10 @@ int main(void) {
         if (down & KEY_START)
             break;
         if (down & KEY_R) {
-            page = (page + 1) % 5;
+            page = (page + 1) % 6;
             redraw = 1;
         } else if (down & KEY_L) {
-            page = (page + 4) % 5;
+            page = (page + 5) % 6;
             redraw = 1;
         }
         if (page == 3) {
