@@ -2,7 +2,7 @@
 
 ## Goal
 
-Build a New Nintendo 2DS XL homebrew receiver, distributed as a CIA (and 3DSX for development), that displays a live stream from a PlayStation Vita and sends the 2DS controls back to the Vita over Wi-Fi.
+Build a New Nintendo 2DS XL homebrew receiver, distributed as an installable CIA only, that displays a live stream from a PlayStation Vita and sends the 2DS controls back to the Vita over Wi-Fi.
 
 This is a streaming client, not a PS Vita emulator. Vita games execute on the Vita-side sender; the 3DS receives audio/video and forwards input.
 
@@ -20,14 +20,14 @@ The current application is a devkitPro/libctru homebrew with a dual-screen inter
 
 ## Milestones
 
-1. **Baseline preservation:** build the existing 3DSX and run host parser tests.
+1. **Baseline preservation:** preserve the existing parser and interface; run host parser tests. The 3DSX is not a user-facing deliverable.
 2. **Receiver shell:** add a dedicated Streaming page with connection status, sender address, latency, and error states; no fake video playback.
 3. **Network proof:** implement a small authenticated local handshake and heartbeat between a test sender and the 3DS.
 4. **Input proof:** send button-state packets from 3DS to a test receiver and verify mappings.
 5. **Video proof:** receive a short test stream and validate decode/render performance on the actual New 2DS XL.
 6. **Vita sender prototype:** separately investigate Vita framebuffer/audio capture, encoding, and input injection using lawful homebrew interfaces.
 7. **End-to-end LAN session:** connect the Vita sender to the 3DS receiver and measure latency, stability, and battery/thermal behavior.
-8. **CIA packaging:** generate and test CIA only after the receiver builds and runs reliably as 3DSX.
+8. **CIA packaging:** make CIA the sole distributable package. Build the executable internally as needed, package it with valid metadata, and verify installation/launch on a New 2DS XL. Do not publish a 3DSX artifact.
 9. **Remote streaming:** consider relay/NAT traversal only after LAN streaming works.
 
 ## Engineering constraints
