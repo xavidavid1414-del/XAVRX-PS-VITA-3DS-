@@ -5,7 +5,7 @@ Experimental research project for the New Nintendo 2DS XL. This is **not a funct
 ## Current milestone: Vita ELF/SELF metadata inspector
 
 - [x] devkitPro / libctru homebrew scaffold
-- [x] Dual-screen interface with five navigable pages
+- [x] Dual-screen interface with six navigable pages
 - [x] ELF32 little-endian ARM header validation
 - [x] Recognition of Vita ET_SCE_EXEC and ET_SCE_RELEXEC types
 - [x] Program/section table bounds checks
@@ -15,7 +15,7 @@ Experimental research project for the New Nintendo 2DS XL. This is **not a funct
 - [x] AppInfo and segment metadata range validation
 - [x] Host tests for ELF and SELF parsers
 - [x] GitHub Actions host tests and 3DSX build
-- [x] On-device project, ELF, SELF, SD browser, and limitations pages
+- [x] On-device project, ELF, SELF, SD browser, streaming receiver prototype, and limitations pages
 - [x] Read-only SD browser with folder navigation and ELF/SELF inspection
 - [x] Display SELF segment offsets, lengths, compression, and encryption metadata
 - [x] Stable alphabetical selection of the first 24 matching entries in large folders
@@ -66,6 +66,14 @@ With a C compiler, run:
 ```sh
 make test
 ```
+
+## Streaming receiver prototype
+
+The sixth on-device page is a clearly labeled PlayStation Vita streaming receiver placeholder. It currently reports that no sender is connected and that video, audio, and input transport are not initialized. It does not pretend to receive or play a stream.
+
+The next engineering work is local sender discovery, a session handshake, controller input transport, and a measured video decode/render proof on real New Nintendo 2DS XL hardware. A separate Vita-side sender is required; this 3DS application is not a Vita emulator.
+
+See [docs/STREAMING_DESIGN.md](docs/STREAMING_DESIGN.md) for the architecture and milestones.
 
 ## Project rules and limitations
 
