@@ -14,7 +14,8 @@ Experimental research project for the New Nintendo 2DS XL. This is **not a funct
 - [x] Public 0x80-byte SCE SELF header inspection
 - [x] AppInfo and segment metadata range validation
 - [x] Host tests for ELF and SELF parsers
-- [x] GitHub Actions host tests and 3DSX build
+- [x] GitHub Actions host parser tests
+- [ ] CIA packaging and installation verification (the only planned distributable format)
 - [x] On-device project, ELF, SELF, SD browser, streaming receiver prototype, and limitations pages
 - [x] Read-only SD browser with folder navigation and ELF/SELF inspection
 - [x] Display SELF segment offsets, lengths, compression, and encryption metadata
@@ -26,7 +27,7 @@ The SELF inspector validates the public SCE header, embedded-ELF range, metadata
 
 ## On-device interface
 
-The 3DSX opens a dual-screen menu with five pages:
+The current development build contains a dual-screen menu with six pages:
 
 1. Project status
 2. ELF inspection details
@@ -49,15 +50,9 @@ It scans the whole current directory, then displays at most 24 entries, prioriti
 
 Inspection is read-only and limited to files no larger than 16 MiB. Files are passed to the existing metadata validators. Valid SELF files also display each segment's stored offset, length, compression value, and encryption value. Files are never executed, decrypted, decompressed, or modified.
 
-## Build on 3DS
+## CIA distribution status
 
-Install devkitPro with the Nintendo 3DS development packages (3ds-dev), then run:
-
-```sh
-make
-```
-
-Expected output: `build/XAVRX-PS-VITA-3DS.3dsx`.
+The only planned user-installable package is `XAVRX-PS-VITA-3DS.cia`. CIA packaging, signing metadata, and installation/launch verification are not complete yet, so this repository does not currently provide a verified CIA release. The existing Makefile is still a development scaffold and must not be treated as the final distribution pipeline.
 
 ## Run host parser tests
 
