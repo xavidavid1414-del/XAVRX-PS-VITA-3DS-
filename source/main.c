@@ -288,19 +288,19 @@ static void draw_page(PrintConsole *top, PrintConsole *bottom, int page) {
         break;
     }
     case 4:
-        printf("       STREAMING RECEIVER\\n\\n");
-        printf("Target: PlayStation Vita\\n");
-        printf("Mode: Wi-Fi game streaming\\n\\n");
-        printf("Receiver status: NOT CONNECTED\\n");
-        printf("Video: not initialized\\n");
-        printf("Audio: not initialized\\n");
-        printf("Input uplink: not initialized\\n\\n");
-        printf("Next implementation steps:\\n");
-        printf("- Local sender discovery\\n");
-        printf("- Session handshake\\n");
-        printf("- Controller packet uplink\\n");
-        printf("- Video decode/render proof\\n\\n");
-        printf("No stream is active in this build.\\n");
+        printf("       STREAMING RECEIVER\n\n");
+        printf("Target: PlayStation Vita\n");
+        printf("Mode: Wi-Fi game streaming\n\n");
+        printf("Receiver status: NOT CONNECTED\n");
+        printf("Video: not initialized\n");
+        printf("Audio: not initialized\n");
+        printf("Input uplink: not initialized\n\n");
+        printf("Next implementation steps:\n");
+        printf("- Local sender discovery\n");
+        printf("- Session handshake\n");
+        printf("- Controller packet uplink\n");
+        printf("- Video decode/render proof\n\n");
+        printf("No stream is active in this build.\n");
         break;
     default:
         printf("       PROJECT LIMITS\\n\\n");
@@ -325,9 +325,13 @@ static void draw_page(PrintConsole *top, PrintConsole *bottom, int page) {
         printf("B            : Parent folder\n");
         printf("Y            : Rescan folder\n");
     }
+    if (page == 4) {
+        printf("STREAMING: receiver prototype only.\n");
+        printf("No network or video session yet.\n");
+    }
     printf("START        : Exit\n\n");
-    printf("Page %d / 5\n", page + 1);
-    printf("Read-only metadata inspection.\n");
+    printf("Page %d / 6\n", page + 1);
+    printf("Vita streaming receiver development.\n");
 }
 
 int main(void) {
